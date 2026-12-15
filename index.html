@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aaron Paul Sisracon — CC&amp;B / OUAF Developer &amp; App Builder</title>
+  <meta name="description" content="Aaron Paul Sisracon — Oracle Utilities CC&amp;B / C2M / OUAF developer who also builds web apps and AI automations. Based in Laguna, Philippines." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --card: #ffffff;
+      --ink: #1c1917;
+      --muted: #6b645d;
+      --line: #e7e2db;
+      --accent: #e0533d;
+      --accent-soft: #fdeae6;
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141210;
+        --card: #1e1b18;
+        --ink: #f3efe9;
+        --muted: #a39a90;
+        --line: #2f2a25;
+        --accent: #ff7a5c;
+        --accent-soft: #3a211b;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+    .logo { font-family: "Fraunces", serif; font-weight: 700; font-size: 1.2rem; text-decoration: none; white-space: nowrap; }
+    .logo span { color: var(--accent); }
+    nav ul { display: flex; gap: 28px; list-style: none; }
+    nav ul a { text-decoration: none; color: var(--muted); font-size: .95rem; font-weight: 500; }
+    nav ul a:hover { color: var(--ink); }
+
+    /* Hero */
+    .hero { padding: 96px 0 72px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: .85rem; font-weight: 600;
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 24px;
+    }
+    .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    h1 {
+      font-family: "Fraunces", serif; font-weight: 700;
+      font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.1; letter-spacing: -0.02em;
+      max-width: 18ch; margin-bottom: 24px;
+    }
+    h1 em { font-style: normal; color: var(--accent); }
+    .lead { font-size: 1.2rem; color: var(--muted); max-width: 56ch; margin-bottom: 36px; }
+    .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 12px 24px; border-radius: 999px;
+      font-weight: 600; text-decoration: none; font-size: .95rem;
+      border: 1.5px solid var(--ink); transition: transform .15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.primary { background: var(--ink); color: var(--bg); }
+
+    /* Sections */
+    section { padding: 72px 0; border-top: 1px solid var(--line); }
+    .label { font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+    h2 { font-family: "Fraunces", serif; font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.2; margin-bottom: 40px; }
+
+    /* Projects */
+    .projects { display: grid; gap: 20px; }
+    .project {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 32px; display: grid; gap: 14px;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .project:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .project-top { display: flex; justify-content: space-between; align-items: start; gap: 16px; flex-wrap: wrap; }
+    .project h3 { font-size: 1.35rem; font-weight: 600; }
+    .status { font-size: .8rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
+    .status.live { background: #dcfce7; color: #166534; }
+    .status.wip { background: #fef3c7; color: #92400e; }
+    @media (prefers-color-scheme: dark) {
+      .status.live { background: #14321f; color: #86efac; }
+      .status.wip { background: #3a2c0d; color: #fcd34d; }
+    }
+    .project p { color: var(--muted); }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tags span { font-size: .8rem; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); }
+    .project-links { display: flex; gap: 20px; }
+    .project-links a { font-weight: 600; font-size: .95rem; color: var(--accent); text-decoration: none; }
+    .project-links a:hover { text-decoration: underline; }
+
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+    .skill-group { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    .skill-group h4 { font-size: 1rem; margin-bottom: 10px; }
+    .skill-group p { color: var(--muted); font-size: .95rem; }
+
+    /* Featured automations */
+    .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 24px; margin-bottom: 48px; }
+    .feat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s ease, transform .2s ease; }
+    .feat:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .shot { display: block; aspect-ratio: 16 / 10; background: #1a1a1a; overflow: hidden; border-bottom: 1px solid var(--line); }
+    .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .4s ease; }
+    .feat:hover .shot img { transform: scale(1.03); }
+    .feat-body { padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .feat-body h3 { font-size: 1.15rem; font-weight: 600; }
+    .feat-body p { color: var(--muted); font-size: .95rem; }
+    .zoom { font-size: .85rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+    .zoom:hover { text-decoration: underline; }
+    .sub { font-size: 1.1rem; font-weight: 600; margin-bottom: 20px; }
+
+    /* Workflows */
+    .wf-intro { color: var(--muted); max-width: 60ch; margin: -24px 0 32px; }
+    .wf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
+    .wf { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 10px; transition: border-color .2s ease; }
+    .wf:hover { border-color: var(--accent); }
+    .wf h3 { font-size: 1.05rem; font-weight: 600; }
+    .flow { font-size: .82rem; font-weight: 500; color: var(--accent); background: var(--accent-soft); padding: 6px 10px; border-radius: 8px; align-self: start; }
+    .wf p { color: var(--muted); font-size: .95rem; flex: 1; }
+    .wf-cta { margin-top: 28px; }
+
+    /* Experience */
+    .timeline { display: grid; gap: 0; }
+    .job { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+    .job:first-child { padding-top: 0; }
+    .when { color: var(--muted); font-size: .9rem; font-weight: 500; padding-top: 4px; }
+    .job h3 { font-size: 1.15rem; font-weight: 600; }
+    .org { color: var(--accent); font-weight: 500; font-size: .95rem; margin-bottom: 8px; }
+    .job ul { color: var(--muted); padding-left: 18px; margin-top: 8px; }
+    .job li { margin-bottom: 4px; }
+    .creds { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 36px; }
+    .creds > div { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    .creds p { margin-top: 4px; }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; align-items: start; }
+    .photo {
+      aspect-ratio: 1; border-radius: var(--radius); background: var(--accent-soft);
+      display: grid; place-items: center; font-family: "Fraunces", serif; font-size: 4rem; color: var(--accent);
+      overflow: hidden;
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+    .about-text p { color: var(--muted); margin-bottom: 16px; font-size: 1.05rem; }
+
+    /* Contact */
+    .contact { text-align: center; }
+    .contact h2 { margin-bottom: 16px; }
+    .contact .lead { margin: 0 auto 32px; }
+    .contact .btns { justify-content: center; }
+
+    footer { padding: 32px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; text-align: center; }
+
+    @media (max-width: 640px) {
+      .feat-grid { grid-template-columns: 1fr; }
+      nav ul { gap: 14px; }
+      nav ul a { font-size: .85rem; }
+      .logo { font-size: 1.05rem; }
+      nav ul li:nth-child(n+2):nth-child(-n+5) { display: none; }
+      .hero { padding: 64px 0 48px; }
+      .about { grid-template-columns: 1fr; }
+      .photo { max-width: 200px; }
+      .project { padding: 24px; }
+      .job { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap">
+      <a href="#" class="logo">Aaron Sisracon<span>.</span></a>
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#automations">Automations</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="badge">Open to projects &amp; opportunities</div>
+      <h1>Enterprise utility systems by day. <em>Real-world apps</em> by night.</h1>
+      <p class="lead">
+        Hi, I'm <strong>Aaron Paul Sisracon</strong> — an Oracle Utilities CC&amp;B / C2M / OUAF developer with 4+ years in development, production support and root-cause analysis. I also build web apps and AI automations end to end, from idea to database to deployment.
+      </p>
+      <div class="btns">
+        <a href="#work" class="btn primary">See my work</a>
+        <a href="#contact" class="btn">Get in touch</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="label">Selected work</div>
+      <h2>Things I've built</h2>
+
+      <div class="projects">
+
+        <!-- PROJECT 1 -->
+        <article class="project">
+          <div class="project-top">
+            <h3>STX CourtFlow</h3>
+            <span class="status live">Live</span>
+          </div>
+          <p>
+            A management app for pickleball clubs — events, player check-in, open play, player profiles and transactions, built to run a club's day-to-day from one place.
+          </p>
+          <div class="tags">
+            <span>React</span><span>Supabase</span><span>Vercel</span><span>Lovable</span>
+          </div>
+          <div class="project-links">
+            <a href="https://stxcourtflow.vercel.app" target="_blank" rel="noopener">View live →</a>
+          </div>
+        </article>
+
+        <!-- PROJECT 2 -->
+        <article class="project">
+          <div class="project-top">
+            <h3>Clinic Queue &amp; Patient Records</h3>
+            <span class="status wip">In progress</span>
+          </div>
+          <p>
+            A booking and live-queue system for a doctor working across multiple clinics, with patient records — so patients know when they'll be seen and staff stop managing paper lists.
+          </p>
+          <div class="tags">
+            <span>Web app</span><span>Queueing</span><span>Patient records</span>
+          </div>
+        </article>
+
+        <!-- PROJECT 3 -->
+        <article class="project">
+          <div class="project-top">
+            <h3>Job Search Automation</h3>
+            <span class="status wip">In progress</span>
+          </div>
+          <p>
+            An automation that pulls the latest postings from multiple job sites and prepares tailored resumes and proposals for each one.
+          </p>
+          <div class="tags">
+            <span>n8n</span><span>Automation</span><span>AI</span>
+          </div>
+        </article>
+
+        <!-- To add another project, copy one <article class="project"> ... </article> block and paste it here -->
+
+      </div>
+    </div>
+  </section>
+
+  <section id="automations">
+    <div class="wrap">
+      <div class="label">AI automation</div>
+      <h2>Automations &amp; AI agents I've built</h2>
+      <p class="wf-intro">AI agents, voice agents, RAG chatbots and business automations built with n8n, Make.com and Bland.AI, connected to WhatsApp, Telegram, Gmail, Pinecone, Google Sheets, Calendly and more.</p>
+      <div class="feat-grid">
+        <article class="feat">
+          <a class="shot" href="images/whatsapp-agent.jpg" target="_blank" rel="noopener"><img src="images/whatsapp-agent.jpg" alt="n8n WhatsApp AI agent workflow" loading="lazy" /></a>
+          <div class="feat-body">
+            <h3>AI WhatsApp Assistant (Voice &amp; Text)</h3>
+            <span class="flow">WhatsApp → Whisper → AI Agent → Gmail</span>
+            <p>Customers message on WhatsApp by text or voice note. Voice notes are downloaded and transcribed with OpenAI, unsupported types get a polite reply, and an AI agent with memory responds and can send emails through Gmail.</p>
+            <a class="zoom" href="images/whatsapp-agent.jpg" target="_blank" rel="noopener">View full workflow →</a>
+          </div>
+        </article>
+        <article class="feat">
+          <a class="shot" href="images/telegram-multi-post.jpg" target="_blank" rel="noopener"><img src="images/telegram-multi-post.jpg" alt="n8n Telegram multi-platform posting workflow" loading="lazy" /></a>
+          <div class="feat-body">
+            <h3>AI Multi-Platform Publisher</h3>
+            <span class="flow">Telegram → AI Agent → Reddit / X / Discord</span>
+            <p>Send one message to a Telegram bot and an AI agent writes the post, then a router publishes it to Reddit, X (Twitter), Discord and Telegram, and sends a confirmation back.</p>
+            <a class="zoom" href="images/telegram-multi-post.jpg" target="_blank" rel="noopener">View full workflow →</a>
+          </div>
+        </article>
+        <article class="feat">
+          <a class="shot" href="images/sales-agent-bland.jpg" target="_blank" rel="noopener"><img src="images/sales-agent-bland.jpg" alt="Bland.AI sales agent call pathway and Make.com scenario" loading="lazy" /></a>
+          <div class="feat-body">
+            <h3>AI Voice Sales Agent</h3>
+            <span class="flow">Bland.AI → Webhook → Make.com → Google Sheets</span>
+            <p>An AI phone agent that pitches an offer, handles yes/no answers, collects name, email, contact number and address, and confirms payment. After the call, the details are saved to Google Sheets with a timestamp.</p>
+            <a class="zoom" href="images/sales-agent-bland.jpg" target="_blank" rel="noopener">View full workflow →</a>
+          </div>
+        </article>
+        <article class="feat">
+          <a class="shot" href="images/booking-assistant.jpg" target="_blank" rel="noopener"><img src="images/booking-assistant.jpg" alt="Bland.AI booking assistant pathway with Make.com, Google Sheets and Calendly" loading="lazy" /></a>
+          <div class="feat-body">
+            <h3>AI Booking Assistant</h3>
+            <span class="flow">Bland.AI → Make.com → Sheets → Calendly</span>
+            <p>An AI voice assistant that verifies the contact, makes an offer, collects an email and books an appointment or callback. Make.com logs the lead in Google Sheets and creates a single-use Calendly booking link.</p>
+            <a class="zoom" href="images/booking-assistant.jpg" target="_blank" rel="noopener">View full workflow →</a>
+          </div>
+        </article>
+        <article class="feat">
+          <a class="shot" href="images/mail-agent-pinecone.jpg" target="_blank" rel="noopener"><img src="images/mail-agent-pinecone.jpg" alt="n8n mail agent with Pinecone vector store" loading="lazy" /></a>
+          <div class="feat-body">
+            <h3>AI Mail Agent with Pinecone Memory</h3>
+            <span class="flow">Chat → AI Agent → Pinecone → Gmail</span>
+            <p>A three-workflow system: past emails are embedded into Pinecone, and a chat agent searches them for context, then drafts and sends replies through a Gmail sub-workflow.</p>
+            <a class="zoom" href="images/mail-agent-pinecone.jpg" target="_blank" rel="noopener">View full workflow →</a>
+          </div>
+        </article>
+      </div>
+      <div class="sub">More n8n workflows</div>
+      <div class="wf-grid">
+        <article class="wf">
+          <h3>RAG Chatbot</h3>
+          <span class="flow">Chat → AI Agent → Vector store</span>
+          <p>A chatbot that answers questions from your own documents using retrieval-augmented generation, with conversation memory so follow-up questions work.</p>
+        </article>
+        <article class="wf">
+          <h3>Google Drive Knowledge Sync</h3>
+          <span class="flow">Drive trigger → Embeddings → Pinecone</span>
+          <p>When a file lands in Google Drive, it's downloaded, split into chunks, embedded with OpenAI and loaded into Pinecone, keeping the knowledge base current automatically.</p>
+        </article>
+        <article class="wf">
+          <h3>Email Assistant Agent</h3>
+          <span class="flow">Chat → AI Agent → Gmail</span>
+          <p>Tell the agent who to email and what to say in plain language; it writes the message and sends it through Gmail, remembering context across the chat.</p>
+        </article>
+        <article class="wf">
+          <h3>AI Feedback Review</h3>
+          <span class="flow">Form → OpenAI → Airtable</span>
+          <p>Customer feedback from a form is analyzed by an LLM, then saved to Airtable along with the AI's review, ready for the team to act on.</p>
+        </article>
+        <article class="wf">
+          <h3>Airtable → AI Email</h3>
+          <span class="flow">Airtable trigger → OpenAI → Gmail</span>
+          <p>A new Airtable record triggers OpenAI to write a personalized email, which is sent automatically through Gmail with no copy-pasting.</p>
+        </article>
+      </div>
+      <div class="wf-cta">
+        <a href="https://github.com/aaronx44/n8n-workflows" target="_blank" rel="noopener" class="btn">See all workflows on GitHub →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="label">Experience</div>
+      <h2>Where I've worked</h2>
+      <div class="timeline">
+        <div class="job">
+          <div class="when">Mar 2026 – Present</div>
+          <div>
+            <h3>Associate Consultant · CC&amp;B Developer</h3>
+            <div class="org">Critical River Philippines</div>
+            <ul>
+              <li>Translate technical design specs into working code aligned with OUAF standards.</li>
+              <li>Lead ticket triage and provide technical guidance to co-developers.</li>
+              <li>Prepare Technical Design Documents and clarify scope with BAs and solution architects.</li>
+              <li>Handle data repair, data migration, batch errors and batch performance improvement.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job">
+          <div class="when">Jun 2022 – Feb 2026</div>
+          <div>
+            <h3>Associate CC&amp;B Developer</h3>
+            <ul>
+              <li>Converted technical design specifications into working code.</li>
+              <li>Performed CC&amp;B and C2M testing and ongoing application support.</li>
+              <li>Investigated testing issues and analyzed solutions with minimal supervision.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job">
+          <div class="when">2019 – 2022</div>
+          <div>
+            <h3>SEO Web Developer</h3>
+            <div class="org">Zoek Marketing</div>
+            <ul>
+              <li>Designed client websites and landing pages to brief.</li>
+              <li>Implemented on-page SEO: titles, meta descriptions, keywords, image optimization.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job">
+          <div class="when">2018 – 2019</div>
+          <div>
+            <h3>IT Support</h3>
+            <div class="org">Cognizant Technology Solutions</div>
+            <ul>
+              <li>Level 1 support for software and hardware issues by phone and remote desktop.</li>
+              <li>OS installation, PC assembly, peripherals, system administration and documentation.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="creds">
+        <div><span class="label">Certification</span><p>Oracle Customer Cloud Service 2022 — Oracle, issued July 2024</p></div>
+        <div><span class="label">Education</span><p>Bachelor's Degree in Information Technology, 2014 – 2019</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <!-- To use a photo: upload photo.jpg to the repo and replace the letter A below with:
+           <img src="photo.jpg" alt="Aaron Paul Sisracon" /> -->
+      <div class="photo">A</div>
+      <div class="about-text">
+        <div class="label">About me</div>
+        <h2>From IT support to enterprise developer.</h2>
+        <p>
+          I started in IT support at Cognizant, moved into web design and on-page SEO at Zoek Marketing, and since 2022 I've been developing on Oracle Utilities — CC&amp;B, C2M and the OUAF framework — now as an Associate Consultant at Critical River Philippines.
+        </p>
+        <p>
+          My day-to-day is turning technical designs into working code, writing Technical Design Documents, leading ticket triage, and tracking down batch errors and data issues to their root cause. Outside work, I build practical apps for real businesses and automate the boring parts with AI.
+        </p>
+        <p>Based in Santa Cruz, Laguna, Philippines.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="label">Toolkit</div>
+      <h2>What I work with</h2>
+      <div class="skills">
+        <div class="skill-group">
+          <h4>Oracle Utilities</h4>
+          <p>OUAF, CC&amp;B, C2M, MDM, OUAF configuration</p>
+        </div>
+        <div class="skill-group">
+          <h4>Development</h4>
+          <p>Groovy, Java, Oracle SQL, XPath, SOAP UI, HTML, CSS</p>
+        </div>
+        <div class="skill-group">
+          <h4>Testing &amp; support</h4>
+          <p>Unit &amp; manual QA, TDDs, root-cause analysis, data repair &amp; migration, batch tuning, Agile</p>
+        </div>
+        <div class="skill-group">
+          <h4>AI automation</h4>
+          <p>n8n, Make.com, Bland.AI, API integration, RAG, AI chatbots &amp; voice agents</p>
+        </div>
+        <div class="skill-group">
+          <h4>App building</h4>
+          <p>Supabase, GitHub, Vercel, Lovable, vibe coding</p>
+        </div>
+        <div class="skill-group">
+          <h4>SEO &amp; IT</h4>
+          <p>On-page SEO, troubleshooting, OS &amp; software setup, sysadmin</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="label">Contact</div>
+      <h2>Let's build something.</h2>
+      <p class="lead">Need help with Oracle Utilities, a web app, or an automation? I'd love to hear about it.</p>
+      <div class="btns">
+        <!-- EDIT: replace YOUR-PROFILE below with your LinkedIn -->
+        <a href="mailto:aaronsisracon@gmail.com" class="btn primary">Email me</a>
+        <a href="https://github.com/aaronx44" target="_blank" rel="noopener" class="btn">GitHub</a>
+        <a href="https://www.linkedin.com/in/YOUR-PROFILE" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">© <span id="year"></span> Aaron Paul Sisracon · Built with HTML &amp; hosted on GitHub Pages</div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
