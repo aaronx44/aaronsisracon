@@ -120,13 +120,26 @@
     .glow-card:hover::after { opacity: 1; }
 
     /* Apps */
-    .apps { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .apps { display: grid; gap: 24px; }
     .app { padding: 40px; display: flex; flex-direction: column; gap: 14px; min-height: 280px; }
     .app.big { justify-content: flex-end; min-height: 620px;
       background: radial-gradient(70% 60% at 80% 10%, rgba(139,124,255,.25), transparent 70%), radial-gradient(60% 50% at 10% 100%, rgba(56,225,198,.18), transparent 70%), var(--panel); }
     .app.wide { grid-column: 1 / -1; min-height: 0; }
-    .gallery { margin-bottom: auto; display: grid; gap: 12px; perspective: 1200px; }
-    .gallery .shot { aspect-ratio: 16 / 10; }
+    .project { padding: 44px; display: grid; gap: 36px; }
+    .project-head { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; }
+    .project h3 { font-family: "Unbounded", system-ui, sans-serif; font-size: clamp(30px, 3.6vw, 46px); font-weight: 700; line-height: 1.1; margin: 16px 0 14px; }
+    .project .summary { color: var(--muted); font-size: 18px; max-width: 64ch; }
+    .project .stack { justify-content: flex-end; max-width: 260px; }
+    .feats { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+    .feats li { background: rgba(9, 13, 28, .92); padding: 22px 24px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+    .feats b { display: block; color: var(--ink); font-size: 16px; margin-bottom: 4px; }
+    .feats b::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 10px var(--teal); margin-right: 10px; vertical-align: 2px; }
+    .gallery { display: grid; gap: 16px; perspective: 1400px; }
+    .gallery.g3 { grid-template-columns: 1fr 1fr; }
+    .gallery.g3 .main { grid-column: 1 / -1; }
+    .gallery { align-items: start; }
+    .gallery .shot { aspect-ratio: auto; background: #fff; }
+    .gallery .shot img { height: auto; object-fit: contain; }
     .app h3 { font-family: "Unbounded", system-ui, sans-serif; font-size: 26px; font-weight: 700; line-height: 1.15; }
     .app.big h3 { font-size: clamp(30px, 3.6vw, 44px); }
     .app p { color: var(--muted); max-width: 52ch; }
@@ -219,7 +232,11 @@
       .apps, .case, .about, .creds { grid-template-columns: 1fr; }
       .app.big { min-height: 0; }
       .app.big .mock { margin-bottom: 24px; }
-      .gallery { margin-bottom: 12px; }
+      .project { padding: 24px; gap: 26px; }
+      .project-head { grid-template-columns: 1fr; }
+      .project .stack { justify-content: flex-start; max-width: none; }
+      .feats { grid-template-columns: 1fr; }
+      .gallery.g3 { grid-template-columns: 1fr; }
       .case:nth-child(even) .shot-wrap { order: 0; }
       .shot-wrap { padding: 16px 16px 0; }
       .case-body, .case:nth-child(even) .case-body { padding: 24px; }
@@ -285,7 +302,7 @@
           <div class="stat"><b data-count="4" data-suffix="+">0</b><span>years on Oracle Utilities</span></div>
           <div class="stat"><b data-count="8" data-suffix="">0</b><span>years in IT</span></div>
           <div class="stat"><b data-count="14" data-suffix="">0</b><span>automations built</span></div>
-          <div class="stat"><b data-count="3" data-suffix="">0</b><span>apps built, two live</span></div>
+          <div class="stat"><b data-count="3" data-suffix="">0</b><span>apps built, two in daily use</span></div>
         </div>
       </div>
     </section>
@@ -297,29 +314,40 @@
           <p>Products I designed, built and run end to end, from the database to deployment.</p>
         </div>
         <div class="apps">
-          <article class="glow-card app big reveal">
-            <div class="mock" aria-hidden="true">
-              <div><b>Open play</b><small>Courts filling live</small></div>
-              <div><b>Check-in</b><small>Players at the door</small></div>
-              <div><b>Events</b><small>Sign-ups and payments</small></div>
+          <article class="glow-card project reveal">
+            <div class="project-head">
+              <div>
+                <span class="tag live">Live, used by pickleball clubs</span>
+                <h3>STX CourtFlow</h3>
+                <p class="summary">A club management app for pickleball that replaces the clipboard, the group chat and the spreadsheet. It runs a whole club day, from check-in to the final score, and works in any phone browser. Players and viewers don't need an account.</p>
+              </div>
+              <ul class="stack"><li>React</li><li>Supabase</li><li>Vercel</li><li>Lovable</li></ul>
             </div>
-            <span class="tag live">Live</span>
-            <h3>STX CourtFlow</h3>
-            <p>Club management for pickleball: events, player check-in, open play queues, player profiles and transactions, so a club can run its day from one place.</p>
-            <ul class="stack"><li>React</li><li>Supabase</li><li>Vercel</li><li>Lovable</li></ul>
-            <a class="link" href="https://stxcourtflow.vercel.app" target="_blank" rel="noopener">Open STX CourtFlow <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6" stroke="currentColor" stroke-width="1.8"/></svg></a>
-          </article>
-          <article class="glow-card app big reveal" style="--d:.1s">
-            <div class="gallery">
-              <a class="shot tilt" href="images/clinic-patient-record.jpg" target="_blank" rel="noopener"><img src="images/clinic-patient-record.jpg" alt="Patient record screen with medical history, allergies and consultation records" loading="lazy" /><span class="glare"></span></a>
-              <!-- To add more screenshots, copy the line above and change the image name -->
+            <ul class="feats"><li><b>Check-in and player profiles</b>Players are checked in at the door on a phone or tablet. Profiles, skill levels and attendance live in one searchable list.</li><li><b>Open play queue</b>Fair rotation onto the courts. Staff see who is waiting, who is playing and which courts are free, and call the next group in one tap.</li><li><b>Tournaments</b>Round robin, brackets and finals by category. Each category sets its own target score, win-by and cap, and matches are sent to free courts automatically.</li><li><b>Club Wars</b>Club-against-club meets in fixed pairs, where every pair plays every pair of the other club in rounds. Pair rankings, an MVP per category and the overall champion are calculated automatically. One meet of 5 categories and 150 matches runs from a single schedule.</li><li><b>Referee scoring</b>Referees open a link on their phone, pick their court and tap +1 for each side. The match ends at the winning score and points appear on the live board instantly.</li><li><b>Live board for TVs and phones</b>One link shows courts, scores, who is up next and standings. Put it on a venue screen or share it with spectators, no login needed.</li><li><b>Multiple clubs, one account</b>Each club keeps its own players, events and settings, and organizers switch between clubs without signing in again.</li><li><b>Event records</b>Sign-ups, results and a transaction log for each event, so the club knows what happened and who paid.</li></ul>
+            <div class="gallery g3">
+              <a class="shot tilt main" href="images/courtflow-home.jpg" target="_blank" rel="noopener"><img src="images/courtflow-home.jpg" alt="STX CourtFlow home page with a live open play board showing courts, waiting players and who is up next" loading="lazy" /><span class="glare"></span></a>
+              <a class="shot tilt" href="images/courtflow-features.jpg" target="_blank" rel="noopener"><img src="images/courtflow-features.jpg" alt="STX CourtFlow feature overview: check-in, open play queue, tournaments, Club Wars, live view, referee scoring, multiple clubs and event records" loading="lazy" /><span class="glare"></span></a>
+              <a class="shot tilt" href="images/courtflow-match-day.jpg" target="_blank" rel="noopener"><img src="images/courtflow-match-day.jpg" alt="STX CourtFlow match day flow in five steps, from player check-in to live results" loading="lazy" /><span class="glare"></span></a>
             </div>
-            <span class="tag live">Live, used by a clinic</span>
-            <h3>Clinic queue and patient records</h3>
-            <p>Runs a medical clinic's front desk: patient records, inquiries and scheduling, a live queue screen the doctor calls patients from one by one, and printable records, receipts and prescriptions.</p>
-            <ul class="stack"><li>Supabase</li><li>Vercel</li><li>GitHub</li></ul>
           </article>
-          <article class="glow-card app wide reveal" style="--d:.2s">
+
+          <article class="glow-card project reveal">
+            <div class="project-head">
+              <div>
+                <span class="tag live">Live, used by a medical clinic</span>
+                <h3>Clinic queue and patient records</h3>
+                <p class="summary">A front-desk and records system for a doctor who works across several clinics. It replaced paper lists and folders with one app for patient records, appointments, a live queue and printed documents.</p>
+              </div>
+              <ul class="stack"><li>Supabase</li><li>Vercel</li><li>GitHub</li></ul>
+            </div>
+            <ul class="feats"><li><b>Patient records</b>Each patient has a profile with personal details, PhilHealth and HMO info, emergency contact, medical history and notes, with allergies flagged at the top.</li><li><b>Organized medical records</b>Consultations, prescriptions, lab results, medical certificates and imaging are filed by type, with search and a date range filter.</li><li><b>Scheduling and inquiries</b>Front-desk staff log inquiries and book appointments for the doctor.</li><li><b>Live patient queue</b>Scheduled and walk-in patients join a queue shown on a live screen, and the doctor calls them in one by one.</li><li><b>Printable documents</b>Patient records, receipts and prescriptions print in the same layout as the clinic's existing paper forms.</li><li><b>Multiple clinic locations</b>One doctor, several clinics: staff switch locations from the top bar, and each keeps its own queue and schedule.</li></ul>
+            <div class="gallery g1">
+              <a class="shot tilt main" href="images/clinic-patient-record.jpg" target="_blank" rel="noopener"><img src="images/clinic-patient-record.jpg" alt="Patient record screen with allergies, patient information, medical history and consultation records" loading="lazy" /><span class="glare"></span></a>
+              <!-- To add more screenshots, copy the line above, change the image name and remove " main" -->
+            </div>
+          </article>
+
+          <article class="glow-card app wide reveal">
             <span class="tag">In progress</span>
             <h3>Job search automation</h3>
             <p>Collects the latest postings from several job sites and prepares a tailored resume and proposal for each.</p>
